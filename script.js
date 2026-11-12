@@ -230,4 +230,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  /* Force videos to stay muted */
+document.querySelectorAll(".videos-grid video").forEach(function (video) {
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
+
+    video.addEventListener("volumechange", function () {
+        video.muted = true;
+        video.volume = 0;
+    });
+
+    video.addEventListener("play", function () {
+        video.muted = true;
+        video.volume = 0;
+    });
+
+});
 });
